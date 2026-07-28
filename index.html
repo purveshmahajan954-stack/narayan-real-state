@@ -50,6 +50,30 @@
     <!--/$-->
   <style>
     .w-webflow-badge { display: none !important; }
+
+    /* Mobile rotating word animation */
+    .mobile-rotate-wrap {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+    .mobile-rotate-word {
+      display: block;
+      opacity: 0;
+      animation: mobileWordRotate 10s infinite;
+    }
+    .mobile-rotate-word:nth-child(1) { animation-delay: 0s; }
+    .mobile-rotate-word:nth-child(2) { animation-delay: 2s; }
+    .mobile-rotate-word:nth-child(3) { animation-delay: 4s; }
+    .mobile-rotate-word:nth-child(4) { animation-delay: 6s; }
+    .mobile-rotate-word:nth-child(5) { animation-delay: 8s; }
+    @keyframes mobileWordRotate {
+      0%       { opacity: 0; transform: translateY(40%); }
+      8%       { opacity: 1; transform: translateY(0); }
+      18%      { opacity: 1; transform: translateY(0); }
+      26%      { opacity: 0; transform: translateY(-40%); }
+      100%     { opacity: 0; transform: translateY(-40%); }
+    }
   </style>
   </head>
   <!--/$-->
@@ -378,7 +402,7 @@
                   </p>
                 </div>
                 <h1 class="hero-title mobile-only">
-                  Live where you&#39;ve always dreamed of home.
+                  Live where you&#39;ve always dreamed of <span class="mobile-rotate-wrap"><span class="mobile-rotate-word">home.</span><span class="mobile-rotate-word">belonging.</span><span class="mobile-rotate-word">living.</span><span class="mobile-rotate-word">family.</span><span class="mobile-rotate-word">investing.</span></span>
                 </h1>
                 <p class="hero-details mobile-only">
                   Find your perfect home in Erandwane and across Pune — with Phoenix Properties, trusted with a 5.0 rating from happy clients.
